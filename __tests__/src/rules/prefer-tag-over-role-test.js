@@ -16,8 +16,14 @@ ruleTester.run('prefer-tag-over-role', rule, {
     { code: '<div role="unknown" />;' },
     { code: '<div role="also unknown" />;' },
     { code: '<other />' },
+    // Unknown lowercase element names are not in DOM spec, treat as custom
+    { code: '<other role="checkbox" />' },
     { code: '<img role="img" />' },
     { code: '<input role="checkbox" />' },
+    // Custom React components should not be flagged (issue #1057)
+    { code: '<Image role="img" />' },
+    { code: '<Button role="button" />' },
+    { code: '<CustomDiv role="checkbox" />' },
   )).map(parserOptionsMapper),
   invalid: parsers.all([].concat(
     {
@@ -49,10 +55,6 @@ ruleTester.run('prefer-tag-over-role', rule, {
     },
     {
       code: '<span role="checkbox" />',
-      errors: [expectedError('checkbox', '<input type="checkbox">')],
-    },
-    {
-      code: '<other role="checkbox" />',
       errors: [expectedError('checkbox', '<input type="checkbox">')],
     },
     {
