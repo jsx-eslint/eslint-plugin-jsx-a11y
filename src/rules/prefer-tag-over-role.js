@@ -1,4 +1,4 @@
-import { roleElements } from 'aria-query';
+import { dom, roleElements } from 'aria-query';
 import { getProp, getPropValue } from 'jsx-ast-utils';
 
 import getElementType from '../util/getElementType';
@@ -46,6 +46,13 @@ export default {
 
     return {
       JSXOpeningElement: (node) => {
+        const type = elementType(node);
+
+        // Only check native DOM elements, not custom React components
+        if (!dom.has(type)) {
+          return;
+        }
+
         const role = getLastPropValue(getProp(node.attributes, 'role'));
         if (!role) {
           return;
