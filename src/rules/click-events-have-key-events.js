@@ -30,15 +30,20 @@ export default {
 
   create: (context) => {
     const elementType = getElementType(context);
+    const attributes = context.settings['jsx-a11y']?.attributes;
+    const clickProps = ['onClick'].concat(attributes?.onClick ?? []);
+    const keyboardProps = ['onKeyDown', 'onKeyUp', 'onKeyPress'].reduce(
+      (names, name) => names.concat(name, attributes?.[name] ?? []),
+      [],
+    );
     return {
       JSXOpeningElement: (node) => {
         const props = node.attributes;
-        if (getProp(props, 'onclick') === undefined) {
+        if (!clickProps.some((prop) => getProp(props, prop) !== undefined)) {
           return;
         }
 
         const type = elementType(node);
-        const requiredProps = ['onkeydown', 'onkeyup', 'onkeypress'];
 
         if (!dom.has(type)) {
           // Do not test higher level JSX components, as we do not know what
@@ -54,7 +59,7 @@ export default {
         if (isInteractiveElement(type, props)) {
           return;
         }
-        if (hasAnyProp(props, requiredProps)) {
+        if (hasAnyProp(props, keyboardProps)) {
           return;
         }
 
