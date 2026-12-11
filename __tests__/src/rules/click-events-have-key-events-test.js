@@ -25,8 +25,34 @@ const expectedError = {
   type: 'JSXOpeningElement',
 };
 
+const eventSettings = {
+  'jsx-a11y': {
+    attributes: {
+      onClick: ['onClick$', 'on:click'],
+      onKeyDown: ['onKeyDown$', 'on:keydown'],
+    },
+  },
+};
+
 ruleTester.run('click-events-have-key-events', rule, {
   valid: parsers.all([].concat(
+    { code: '<div onClick$={foo} />;' },
+    { code: '<div onClick$={foo} onKeyDown$={bar} />;', settings: eventSettings },
+    {
+      code: '<div onClick={foo} on:keydown={bar} />;',
+      settings: eventSettings,
+      features: ['jsx namespace'],
+    },
+    {
+      code: '<div on:click={foo} onKeyDown={bar} />;',
+      settings: eventSettings,
+      features: ['jsx namespace'],
+    },
+    {
+      code: '<div document:onClick$={foo} />;',
+      settings: eventSettings,
+      features: ['jsx namespace'],
+    },
     { code: '<div onClick={() => void 0} onKeyDown={foo}/>;' },
     { code: '<div onClick={() => void 0} onKeyUp={foo} />;' },
     { code: '<div onClick={() => void 0} onKeyPress={foo}/>;' },
@@ -55,6 +81,19 @@ ruleTester.run('click-events-have-key-events', rule, {
     { code: '<Footer onClick={doFoo} />' },
   )).map(parserOptionsMapper),
   invalid: parsers.all([].concat(
+    { code: '<div onClick$={foo} />;', errors: [expectedError], settings: eventSettings },
+    {
+      code: '<div on:click={foo} />;',
+      errors: [expectedError],
+      settings: eventSettings,
+      features: ['jsx namespace'],
+    },
+    {
+      code: '<div onClick$={foo} document:onKeyDown$={bar} />;',
+      errors: [expectedError],
+      settings: eventSettings,
+      features: ['jsx namespace'],
+    },
     { code: '<div onClick={() => void 0} />;', errors: [expectedError] },
     {
       code: '<div onClick={() => void 0} role={undefined} />;',

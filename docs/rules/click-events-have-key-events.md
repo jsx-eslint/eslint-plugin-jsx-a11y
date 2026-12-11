@@ -10,6 +10,23 @@ Enforce `onClick` is accompanied by at least one of the following: `onKeyUp`, `o
 
 This rule takes no arguments.
 
+To recognize framework-specific event attributes in addition to the built-in
+names, map them in `settings['jsx-a11y'].attributes`. This rule reads aliases
+for `onClick`, `onKeyDown`, `onKeyUp` and `onKeyPress`. For example:
+
+```json
+{
+  "settings": {
+    "jsx-a11y": {
+      "attributes": {
+        "onClick": ["on:click"],
+        "onKeyDown": ["on:keydown"]
+      }
+    }
+  }
+}
+```
+
 ### Succeed
 ```jsx
 <div onClick={() => {}} onKeyDown={this.handleKeyDown} />
