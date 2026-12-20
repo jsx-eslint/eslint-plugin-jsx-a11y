@@ -68,6 +68,10 @@ ruleTester.run('img-redundant-alt', rule, {
     { code: '<img alt={imageAlt.name} />' },
     semver.satisfies(eslintVersion, '>= 6') ? [
       { code: '<img alt={imageAlt?.name} />', languageOptions: { ecmaVersion: 2020 } },
+      { code: '<img alt={image?.alt_text} />', languageOptions: { ecmaVersion: 2020 } },
+      { code: '<img alt={photo?.caption} />', languageOptions: { ecmaVersion: 2020 } },
+      { code: '<img alt={picture?.meta?.alt} />', languageOptions: { ecmaVersion: 2020 } },
+      { code: '<img alt={image?.["alt"]} />', languageOptions: { ecmaVersion: 2020 } },
       { code: '<img alt="Doing cool things" aria-hidden={foo?.bar}/>', languageOptions: { ecmaVersion: 2020 } },
     ] : [],
     { code: '<img alt="Photography" />;' },
