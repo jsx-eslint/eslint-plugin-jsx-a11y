@@ -50,6 +50,8 @@ const alwaysValid = [
   { code: '<menuitem>Save</menuitem>' },
   { code: '<option>Save</option>' },
   { code: '<th>Save</th>' },
+  { code: '<td dangerouslySetInnerHTML={{ __html: "Save" }} />' },
+  { code: '<button dangerouslySetInnerHTML={{ __html: "Save" }} />' },
   // Interactive Roles
   { code: '<div role="button">Save</div>' },
   { code: '<div role="checkbox">Save</div>' },
