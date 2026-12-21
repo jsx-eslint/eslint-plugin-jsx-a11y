@@ -25,6 +25,7 @@ function hasLabellingProp(
     'alt', // Assume alt is used correctly on an image
     'aria-label',
     'aria-labelledby',
+    'dangerouslySetInnerHTML', // Static analysis cannot inspect rendered HTML; assume it may provide a label.
     additionalLabellingProps,
   );
   return openingElement.attributes.some((attribute): boolean => {
