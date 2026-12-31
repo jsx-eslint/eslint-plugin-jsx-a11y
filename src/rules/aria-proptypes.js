@@ -85,6 +85,19 @@ export default {
       // Ignore the attribute if its value is null or undefined.
       if (getPropValue(attribute) == null) return;
 
+      // A template literal with only dynamic expressions has no statically
+      // known value, so ignore it like other non-literal values.
+      const { value: attributeValue } = attribute;
+      if (
+        attributeValue
+        && attributeValue.type === 'JSXExpressionContainer'
+        && attributeValue.expression.type === 'TemplateLiteral'
+        && attributeValue.expression.expressions.length > 0
+        && attributeValue.expression.quasis.every((quasi) => quasi.value.cooked === '')
+      ) {
+        return;
+      }
+
       const value = getLiteralPropValue(attribute);
 
       // Ignore the attribute if its value is not a literal.
