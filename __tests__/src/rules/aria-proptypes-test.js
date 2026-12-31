@@ -78,6 +78,8 @@ ruleTester.run('aria-proptypes', rule, {
     { code: '<div aria-hidden={!true} />' },
     { code: '<div aria-hidden={!"yes"} />' },
     { code: '<div aria-hidden={foo} />' },
+      { code: '<div aria-hidden={`${abc}`} />' },
+      { code: '<div aria-expanded={`${abc}`} />' },
     { code: '<div aria-hidden={foo.bar} />' },
     { code: '<div aria-hidden={null} />' },
     { code: '<div aria-hidden={undefined} />' },
@@ -223,7 +225,7 @@ ruleTester.run('aria-proptypes', rule, {
     { code: '<div aria-hidden="no" />', errors: [errorMessage('aria-hidden')] },
     { code: '<div aria-hidden={1234} />', errors: [errorMessage('aria-hidden')] },
     {
-      code: '<div aria-hidden={`${abc}`} />',
+      code: '<div aria-hidden={`abc${def}`} />',
       errors: [errorMessage('aria-hidden')],
     },
 
@@ -239,7 +241,7 @@ ruleTester.run('aria-proptypes', rule, {
     { code: '<div aria-checked="no" />', errors: [errorMessage('aria-checked')] },
     { code: '<div aria-checked={1234} />', errors: [errorMessage('aria-checked')] },
     {
-      code: '<div aria-checked={`${abc}`} />',
+      code: '<div aria-checked={`abc${def}`} />',
       errors: [errorMessage('aria-checked')],
     },
 
